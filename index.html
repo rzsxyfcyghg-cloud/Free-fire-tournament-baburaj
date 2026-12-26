@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FireBattle — टूर्नामेंट ऐप</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #1a1d27;
+      --accent: #ff6b00;
+      --accent-gold: #f5c542;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --success: #22c55e;
+      --warn: #eab308;
+      --border: #2a2f3e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; padding-bottom: 84px; min-height: 100vh; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(15,17,23,.95); backdrop-filter: blur(8px); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .brand { font-size: 20px; font-weight: 800; color: var(--accent); letter-spacing: .5px; }
+    .brand span { color: var(--text); }
+    .wallet-pill { background: var(--card); border: 1px solid var(--accent-gold); color: var(--accent-gold); padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .download-banner { margin: 14px 16px; padding: 14px; border-radius: 14px; background: linear-gradient(135deg, #ff6b00, #c93b00); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .download-banner h3 { font-size: 15px; margin-bottom: 2px; }
+    .download-banner p { font-size: 12px; opacity: .92; }
+    .btn-dl { background: #fff; color: #111; border: none; padding: 9px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap; text-decoration: none; }
+    .section { padding: 0 16px; display: none; }
+    .section.active { display: block; }
+    .section-title { font-size: 16px; font-weight: 700; margin: 16px 0 10px; }
+    .modes { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .mode-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .mode-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .t-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .t-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .t-badge { background: rgba(255,107,0,.15); color: var(--accent); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .t-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+    .t-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #12151e; padding: 10px; border-radius: 10px; margin-bottom: 10px; text-align: center; }
+    .t-stats small { color: var(--muted); font-size: 11px; display: block; }
+    .t-stats strong { font-size: 14px; color: var(--accent-gold); }
+    .progress-wrap { height: 6px; background: #2a2f3e; border-radius: 99px; overflow: hidden; margin-bottom: 6px; }
+    .progress-bar { height: 100%; background: var(--accent); }
+    .t-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+    .btn-join { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-
